@@ -4,30 +4,346 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Food Blog</title>
+    <style>
+        :root {
+            --primary: #ff7d55;
+            --secondary: #fff8f2;
+            --accent: #4a4e69;
+            --text: #2b2b2b;
+            --muted: #6b6b6b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background: #fff8f2;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 32px;
+            background: linear-gradient(135deg, #ffd9c0, #ff7d55);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand img {
+            width: 72px;
+            height: 72px;
+            border-radius: 18px;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 1.75rem;
+            letter-spacing: 0.04em;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 28px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            font-weight: 600;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 520px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            color: #fff;
+            background: linear-gradient(180deg, rgba(0,0,0,0.24), rgba(0,0,0,0.54)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80') no-repeat center/cover;
+        }
+
+        .hero-content {
+            max-width: 760px;
+            padding: 0 24px;
+        }
+
+        .hero h2 {
+            margin: 0 0 18px;
+            font-size: clamp(2.5rem, 4vw, 4.5rem);
+            line-height: 1.05;
+        }
+
+        .hero p {
+            margin: 0 auto;
+            max-width: 640px;
+            font-size: 1.05rem;
+            color: #f8f2ed;
+        }
+
+        .hero .btn {
+            margin-top: 28px;
+            display: inline-flex;
+            padding: 14px 26px;
+            border-radius: 999px;
+            background: #ffe1b8;
+            color: #4a4e69;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 16px 30px rgba(0,0,0,0.16);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: -80px auto 0;
+            padding: 0 24px 64px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 24px;
+            grid-template-columns: 1fr 2fr;
+        }
+
+        aside {
+            background: #fff;
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: 0 14px 40px rgba(0,0,0,0.08);
+        }
+
+        .feature-list {
+            display: grid;
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .feature-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+        }
+
+        .feature-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .feature-card p {
+            margin: 12px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        article {
+            display: grid;
+            gap: 24px;
+        }
+
+        .card-row {
+            display: grid;
+            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .post-card {
+            background: #fff;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 22px 40px rgba(0,0,0,0.08);
+        }
+
+        .post-card img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+
+        .post-card-content {
+            padding: 22px;
+        }
+
+        .post-card-content h3 {
+            margin: 0 0 12px;
+            font-size: 1.25rem;
+        }
+
+        .post-card-content p {
+            margin: 0 0 16px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .post-card-content .tag {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: #fbe9df;
+            color: #d55b42;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        footer {
+            padding: 48px 24px 36px;
+            background: #ffe7d9;
+            color: var(--accent);
+            text-align: center;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-top: 32px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        @media (max-width: 900px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            main {
+                margin-top: -52px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-    <header style="height: 100px;background-color: peachpuff;display: flex;">
-        <img src="./img1.png" alt="img1"width="50px"height="50px";/>
-        <h2>
-            Food Blog
-        </h2>
+    <header>
+        <div class="brand">
+            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=160&q=80" alt="food logo">
+            <div>
+                <h1>Food Blog</h1>
+                <p style="margin: 4px 0 0; color: rgba(255,255,255,0.85); font-size: 0.95rem;">Fresh recipes & dining inspiration</p>
+            </div>
+        </div>
         <nav>
-            <ul style="display: flex;list-style-type: none;">
-                <li>Home</li>
-                <li>About</li>
-                <li>Items</li>
-                <li>Login</li>
-                <li>Login</li>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#recipes">Recipes</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
     </header>
-    <main style="height: 1600px;background-color: antiquewhite;">
-        <div style="display: flex;">
-        <article style="height: 1600px;width:30%;background-color: lightcoral;"></article>
-        <section style="height: 1600px; width: 70%;background-color: pink;"></section>
-    </main> 
-    <footer style="height: 400px;background-color: red;">
 
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Delicious meals, colorful stories, and happy kitchens.</h2>
+            <p>Explore seasonal recipes, food photography, and culinary ideas with beautiful imagery sourced from Unsplash.</p>
+            <a class="btn" href="#recipes">Browse recipes</a>
+        </div>
+    </section>
+
+    <main>
+        <div class="grid">
+            <aside>
+                <h2 style="margin-top: 0;">Featured collections</h2>
+                <p style="color: var(--muted);">Discover fresh menus, quick weeknight dinners, and healthy brunch ideas with beautiful food photography.</p>
+                <div class="feature-list">
+                    <div class="feature-card">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="brunch plate">
+                        <p>Brunch & cozy mornings</p>
+                    </div>
+                    <div class="feature-card">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="salad bowl">
+                        <p>Fresh salads & bowls</p>
+                    </div>
+                    <div class="feature-card">
+                        <img src="https://images.unsplash.com/photo-1512058564366-c9e8a5bed0ae?auto=format&fit=crop&w=800&q=80" alt="dessert plate">
+                        <p>Sweet treats & desserts</p>
+                    </div>
+                </div>
+            </aside>
+
+            <article id="recipes">
+                <div class="card-row">
+                    <div class="post-card">
+                        <img src="https://images.unsplash.com/photo-1512058564366-c9e8a5bed0ae?auto=format&fit=crop&w=900&q=80" alt="chocolate dessert">
+                        <div class="post-card-content">
+                            <h3>Chocolate Dessert Bliss</h3>
+                            <p>Rich chocolate mousse topped with fresh berries and a sprinkle of sea salt for a decadent dinner finale.</p>
+                            <span class="tag">Dessert</span>
+                        </div>
+                    </div>
+                    <div class="post-card">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt="avocado toast">
+                        <div class="post-card-content">
+                            <h3>Avocado Toast Revamp</h3>
+                            <p>Bright breakfast flavors with creamy avocado, roasted tomatoes, and lemon zest on crunchy sourdough.</p>
+                            <span class="tag">Breakfast</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-row">
+                    <div class="post-card">
+                        <img src="https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=900&q=80" alt="pasta dish">
+                        <div class="post-card-content">
+                            <h3>Comfort Pasta Dinner</h3>
+                            <p>Homestyle pasta with roasted vegetables, garlic, and parmesan for a simple meal that feels restaurant quality.</p>
+                            <span class="tag">Dinner</span>
+                        </div>
+                    </div>
+                    <div class="post-card">
+                        <img src="https://images.unsplash.com/photo-1516685304081-de7947d419d6?auto=format&fit=crop&w=900&q=80" alt="smoothie bowl">
+                        <div class="post-card-content">
+                            <h3>Fresh Smoothie Bowls</h3>
+                            <p>Vibrant fruit bowls layered with granola, seeds, and tropical flavors for a nourishing, energizing start.</p>
+                            <span class="tag">Healthy</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer id="contact">
+        <h2>More inspiration from Unsplash</h2>
+        <p>Stay inspired with gorgeous food photography and bright recipe ideas. Save your favorites for the next meal plan.</p>
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1499028344343-cd173ffc68a9?auto=format&fit=crop&w=800&q=80" alt="fresh ingredients">
+            <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=800&q=80" alt="gourmet meal">
+            <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=800&q=80" alt="colorful dish">
+            <img src="https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?auto=format&fit=crop&w=800&q=80" alt="dessert spread">
+        </div>
     </footer>
 </body>
 </html>
